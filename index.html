@@ -143,6 +143,9 @@ html{scrollbar-gutter:stable}
 .stage-ui{position:absolute;z-index:4;left:var(--gutter);right:var(--gutter);bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .dots{display:flex;align-items:center;gap:2px;margin-left:-10px}
 .dot{width:38px;height:38px;display:grid;place-items:center}
+/* a projektpontok a „More about the project" sorában állnak, a jobb alsó sarokban, így a cím és a szöveg lejjebb jöhet */
+.slide{bottom:42px}.stage-ui{left:auto;bottom:36px}.dots{margin-left:0;margin-right:-10px}
+@media (max-width:640px){.slide{bottom:32px}.stage-ui{bottom:26px}}
 .dot svg{width:38px;height:38px;overflow:visible}
 .dot .core{fill:#fff;opacity:.5;transform-box:fill-box;transform-origin:center;transition:transform .6s,opacity .6s}
 .dot .track,.dot .ring{fill:none;stroke-width:1;opacity:0;transition:opacity .6s}
@@ -1039,7 +1042,7 @@ function polarityScene(cv) {
   // a nagy és kis körök gyűrűi tökéletes, a gömbbel közös középpontú körökben terjednek. Az egér a gyűrűt állítja:
   // a fényes gyűrű oda áll, amilyen messze az egér a középponttól van. Egér nélkül a gyűrűk maguktól terjednek kifelé.
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, last = performance.now(), moved = -1e9, ph = Math.PI / 2, mx = 0, my = 0, tx = 0, ty = 0;   // mx,my: a növekedés középpontja a képernyő közepéhez képest
+  let W = 0, H = 0, last = performance.now(), moved = -1e9, ph = Math.PI / 2, mx = 0, my = 0, tx = 0, ty = 0, cyNow = 0;   // mx,my: a növekedés középpontja a képernyő közepéhez képest
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
@@ -1051,7 +1054,13 @@ function polarityScene(cv) {
     if (idle) { tx = 0; ty = 0; if (!reduce) ph += dt * 0.6; }
     else { const b = Math.PI / 2, t = b + 6.2832 * Math.round((ph - b) / 6.2832); ph += (t - ph) * Math.min(1, dt * 6); }
     const fl = Math.min(1, dt * (idle ? 1.5 : 14)); mx += (tx - mx) * fl; my += (ty - my) * fl;
-    const g = Math.max(20, Math.min(W, H) / 27), R = Math.min(W, H) * 0.44, A = 0.95, base = g * 0.125, cx = W * 0.5, cy = H * 0.5;
+    // Felül a menü, alul a projektpontok sora mögött nincs minta: ott csak a csillagos háttér látszik. A gömb a két sáv közé fér be.
+    const g = Math.max(20, Math.min(W, H) / 27), yT = 80, yB = H - 74;
+    const R = Math.min(Math.min(W, H) * 0.44, (yB - yT) / 2 - g), A = 0.95, base = g * 0.125, cx = W * 0.5, cy = (yT + yB) / 2; cyNow = cy;
+    if (typeof paintStars === 'function') {
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, yT); ctx.rect(0, yB, W, H - yB); ctx.clip();
+      paintStars(ctx, W, H, now, 0, 0.5); ctx.restore();
+    }
     const n = Math.ceil(Math.max(W, H) / g / 2) + 1;   // a rács a középpontra szimmetrikus, így a domborulat minden irányban egyforma
     ctx.fillStyle = '#fff';
     for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
@@ -1060,7 +1069,7 @@ function polarityScene(cv) {
         const e = (1 - u * u) * (1 - u * u), m = 1 + A * e; x = cx + dx * m; y = cy + dy * m;
         ls = Math.min(m, 1 + A * (1 - u * u) * (1 - 5 * u * u));   // helyi rácstávolság: ehhez igazodik a méret, így a pontok sosem érnek össze
       }
-      if (x < -g || x > W + g || y < -g || y > H + g) continue;
+      if (x < -g || x > W + g || y < yT + g * 0.35 || y > yB - g * 0.35) continue;
       const us = Math.hypot(x - cx - mx, y - cy - my) / R;   // a képernyőn mért távolság a növekedés középpontjától: ettől tökéletes körök a gyűrűk
       const q = 0.5 + 0.5 * Math.tanh(2.2 * Math.sin(ph - us * K)), env = 0.3 + 0.7 * Math.exp(-us * us * 0.8);
       const size = base * ls * (0.5 + 2.7 * q * env), al = 0.26 + 0.74 * q * env;
@@ -1069,7 +1078,7 @@ function polarityScene(cv) {
     }
     ctx.globalAlpha = 1;
   }
-  function move(e) { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left - r.width / 2; ty = e.clientY - r.top - r.height / 2; moved = performance.now(); }
+  function move(e) { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left - r.width / 2; ty = e.clientY - r.top - (cyNow || r.height / 2); moved = performance.now(); }
   return { draw, move };
 }
 
