@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>András László Nagy portfolio</title>
 <meta name="description" content="András László Nagy is a light and media artist working with real-time images, projection mapping and interactive spaces. Selected works: Mikrokozmosz, Astrum, Polarity.">
+<link rel="canonical" href="https://andrasnagy.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="András László Nagy">
+<meta property="og:title" content="András László Nagy · light and media artist">
+<meta property="og:description" content="Light and media artist working with real-time images, projection mapping and interactive spaces. Selected works: Polarity, Astrum, Mikrokozmosz.">
+<meta property="og:url" content="https://andrasnagy.xyz/">
+<meta property="og:image" content="https://andrasnagy.xyz/images/polarity-projection.jpg">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="969">
+<meta property="og:image:alt" content="Polarity, projection mapping on the Fondation Vasarely in Aix-en-Provence">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050506">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -217,12 +228,10 @@ html{scrollbar-gutter:stable}
 .embed-box.is-blocked iframe{display:none}
 .embed-box.is-blocked::after{content:"The video player is blocked in this preview. It plays on the live site.";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
   color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.8}
-/* teljes oldalszélességű kép: kitölti a képernyőt, keskeny kijelzőn a két széléből vágódik le */
-.bleed{grid-column:1/-1;margin:0;width:var(--vw,100vw);margin-left:calc(50% - var(--vw,100vw) / 2);   /* --vw: a látható szélesség görgetősáv nélkül (JS állítja), különben a 100vw a sáv alá is benyúlna és levágná a kép két szélét */
- position:relative;z-index:2;background:var(--bg)}
-.bleed img{width:100%;height:clamp(420px,60vw,80vh);object-fit:cover;border-radius:0}
-.bleed.whole img{height:auto}   /* a teljes kép látszik, semmi nincs levágva belőle */
-.bleed figcaption{padding:0 var(--gutter)}
+/* kiemelt kép: a cikk tartalmának teljes szélességében (a címtől a szöveg jobb széléig), nem lóg ki az oldal szélére */
+.bleed{grid-column:1/-1;margin:0;width:100%}
+.bleed img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.bleed.whole img{aspect-ratio:auto}   /* a teljes kép látszik, semmi nincs levágva belőle */
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .shots .shot{margin:0}
 .frame{margin:10px 0 0;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:4px}
@@ -276,7 +285,7 @@ html{scrollbar-gutter:stable}
         <p>The façade of the Fondation is the same idea turned into architecture: alternating black and white panels, each carrying a circle in the opposite tone. Across the faces of the building the patterns act as the two poles of one system. What reads as bright form on one face returns as its negative on the next, so neither is complete alone and the building is read as a whole.</p>
         <p>The projection was complemented by four lighting fixtures, so the piece worked with two kinds of light at once: the projected image on the surface of the building and direct light in the space around it.</p>
         <figure class="shot embed">
-          <div class="embed-box"><iframe title="Polarity film on Vimeo" src="https://player.vimeo.com/video/1255990110?autopause=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
+          <div class="embed-box"><iframe title="Polarity film on Vimeo" src="https://player.vimeo.com/video/1255990110?autopause=0&amp;dnt=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
           <figcaption class="mono">Polarity · Fondation Vasarely · film · <a href="https://vimeo.com/1255990110" target="_blank" rel="noopener">watch on Vimeo</a></figcaption>
         </figure>
         <h3>The building as a screen</h3>
@@ -321,7 +330,7 @@ html{scrollbar-gutter:stable}
         <h3>Concept</h3>
         <p>A planetary compass at architectural scale. Every beam is assigned to a real celestial object, and nothing is choreographed: the light moves only as the sky moves.</p>
         <figure class="shot embed">
-          <div class="embed-box"><iframe title="Astrum film on Vimeo" src="https://player.vimeo.com/video/1168237607?h=92325fdb80" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
+          <div class="embed-box"><iframe title="Astrum film on Vimeo" src="https://player.vimeo.com/video/1168237607?h=92325fdb80&amp;dnt=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
           <figcaption class="mono">Astrum · film · <a href="https://vimeo.com/1168237607/92325fdb80" target="_blank" rel="noopener">watch on Vimeo</a></figcaption>
         </figure>
         <h3>The system</h3>
@@ -482,7 +491,7 @@ html{scrollbar-gutter:stable}
           <ul class="tl-items">
             <li><span class="mono">May</span><p><b>Vasarely exhibition</b> · Hexa immersive space, CODE, Veszprém<span class="what">Animation</span></p></li>
             <li><span class="mono">June</span><p><b>Polarity</b> · Fondation Vasarely, Aix-en-Provence<span class="what">Projection mapping</span></p>
-              <div class="more"><div class="embed-box"><iframe title="Polarity film on Vimeo" data-src="https://player.vimeo.com/video/1255990110?autopause=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>An audiovisual mapping for the 120th anniversary of Victor Vasarely's birth. Sound by Gábor Halász.</p><a href="#polarity">More about the project</a></div></li>
+              <div class="more"><div class="embed-box"><iframe title="Polarity film on Vimeo" data-src="https://player.vimeo.com/video/1255990110?autopause=0&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>An audiovisual mapping for the 120th anniversary of Victor Vasarely's birth. Sound by Gábor Halász.</p><a href="#polarity">More about the project</a></div></li>
             <li><span class="mono">August</span><p><b>Membrane</b> · O.Z.O.R.A. Festival<span class="what">Interactive content for the installation</span></p></li>
             <li><span class="mono">August</span><p><b>Hungarian Parliament</b> · Budapest<span class="what">Animations for the 20 August projection mapping</span></p></li>
             <li><span class="mono">May–Sep</span><p><b>Kispál és a Borz</b><span class="what">Live visuals on a real-time camera-effects system</span></p></li>
@@ -499,7 +508,7 @@ html{scrollbar-gutter:stable}
           <ul class="tl-items">
             <li><span class="mono">March</span><p><b>Luminosense</b> · Foton Galéria, Veszprém<span class="what">Installation</span></p></li>
             <li><span class="mono">November</span><p><b>Astrum</b> with László Zsolt Bordos · Riyadh</p>
-              <div class="more"><div class="embed-box"><iframe title="Astrum film on Vimeo" data-src="https://player.vimeo.com/video/1168237607?h=92325fdb80" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>64 beams on Al Faisaliah Tower track the Moon, the planets and the stars in real time.</p><a href="#astrum">More about the project</a></div></li>
+              <div class="more"><div class="embed-box"><iframe title="Astrum film on Vimeo" data-src="https://player.vimeo.com/video/1168237607?h=92325fdb80&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>64 beams on Al Faisaliah Tower track the Moon, the planets and the stars in real time.</p><a href="#astrum">More about the project</a></div></li>
           </ul>
         </li>
         <li><span class="year">2024</span>
@@ -542,7 +551,7 @@ html{scrollbar-gutter:stable}
         <li><span class="year">2020</span>
           <ul class="tl-items">
             <li><span class="mono">January</span><p><b>Overview</b> by Eitan Reiter · Online release<span class="what">Generative animations</span></p>
-              <div class="more"><div class="embed-box"><iframe title="Overview by Eitan Reiter on YouTube" data-src="https://www.youtube.com/embed/raIYoFd2dXs?start=300" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=raIYoFd2dXs&amp;t=300s" target="_blank" rel="noopener">Watch on YouTube</a></div></li>
+              <div class="more"><div class="embed-box"><iframe title="Overview by Eitan Reiter on YouTube" data-src="https://www.youtube-nocookie.com/embed/raIYoFd2dXs?start=300" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="https://www.youtube.com/watch?v=raIYoFd2dXs&amp;t=300s" target="_blank" rel="noopener">Watch on YouTube</a></div></li>
             <li><span class="mono">August</span><p><b>Iris</b> · Debrecen Lighthouse<span class="what">Kinetic light sculpture programming</span></p></li>
           </ul>
         </li>
@@ -555,11 +564,11 @@ html{scrollbar-gutter:stable}
         <li><span class="year">2018</span>
           <ul class="tl-items">
             <li><span class="mono">January</span><p><b>Konstellaatio</b> by László Zsolt Bordos · Lux Helsinki<span class="what">Light design and visual FX</span></p>
-              <div class="more"><div class="embed-box"><iframe title="Konstellaatio on Vimeo" data-src="https://player.vimeo.com/video/251047337?h=c71be0a18f" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>Inspired by the album Konstellaatio by the late Finnish musician Mika Vainio, and dedicated to his memory by László Zsolt Bordos and Lux Helsinki. A light sculpture that combines real light, dozens of controllable fixtures and stroboscopes, with virtual light in projection.</p><p class="credits">Concept, visuals and lighting design: László Zsolt Bordos<br>Co-lighting designers: Weronika Tylec and András László Nagy<br>Lighting programming: Teo Lanerva<br>Curated by: Ilkka Paloniemi and Matti Jykylä<br>Filmed by: Tuomas Pietinen</p><a href="https://vimeo.com/251047337/c71be0a18f" target="_blank" rel="noopener">Watch on Vimeo</a></div></li>
+              <div class="more"><div class="embed-box"><iframe title="Konstellaatio on Vimeo" data-src="https://player.vimeo.com/video/251047337?h=c71be0a18f&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>Inspired by the album Konstellaatio by the late Finnish musician Mika Vainio, and dedicated to his memory by László Zsolt Bordos and Lux Helsinki. A light sculpture that combines real light, dozens of controllable fixtures and stroboscopes, with virtual light in projection.</p><p class="credits">Concept, visuals and lighting design: László Zsolt Bordos<br>Co-lighting designers: Weronika Tylec and András László Nagy<br>Lighting programming: Teo Lanerva<br>Curated by: Ilkka Paloniemi and Matti Jykylä<br>Filmed by: Tuomas Pietinen</p><a href="https://vimeo.com/251047337/c71be0a18f" target="_blank" rel="noopener">Watch on Vimeo</a></div></li>
             <li><span class="mono">February</span><p><b>What If</b> by Limelight · Melbourne Royal Exhibition Building<span class="what">3D mapping animation</span></p></li>
             <li><span class="mono">February</span><p><b>We Sense</b> · Trafó House<span class="what">An audio-visual interactive shadow installation</span></p></li>
             <li><span class="mono">November</span><p><b>Parallel Waves</b> by Gáspár Battha · Conservatoire Darius Milhaud, Aix-en-Provence<span class="what">3D mapping animation</span></p>
-              <div class="more"><div class="embed-box"><iframe title="Parallel Waves on Vimeo" data-src="https://player.vimeo.com/video/385534640?h=9f093a7432" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>Commissioned for the 2018 edition of Chroniques. Following the biennial's theme, levitation, the piece refers to the tensions this phenomenon induces in forms found in nature: sound and light waves, smoke, wind and gravity, the murmuration of flocking birds.</p><p class="credits">Concept &amp; animation: Gáspár Battha &amp; András László Nagy<br>Sound: <a href="https://www.adriannewgent.nl/" target="_blank" rel="noopener">Adrian Newgent</a><br>Partner: <a href="http://hexalab.org/" target="_blank" rel="noopener">Hexalab</a><br>Technical director: <a href="https://vimeo.com/cyrilmeroni" target="_blank" rel="noopener">Cyril Méroni</a><br>Managing director: Pierre Emmanuel Reviron<br>Producer: <a href="https://chroniques.org/" target="_blank" rel="noopener">Chroniques</a></p></div></li>
+              <div class="more"><div class="embed-box"><iframe title="Parallel Waves on Vimeo" data-src="https://player.vimeo.com/video/385534640?h=9f093a7432&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>Commissioned for the 2018 edition of Chroniques. Following the biennial's theme, levitation, the piece refers to the tensions this phenomenon induces in forms found in nature: sound and light waves, smoke, wind and gravity, the murmuration of flocking birds.</p><p class="credits">Concept &amp; animation: Gáspár Battha &amp; András László Nagy<br>Sound: <a href="https://www.adriannewgent.nl/" target="_blank" rel="noopener">Adrian Newgent</a><br>Partner: <a href="http://hexalab.org/" target="_blank" rel="noopener">Hexalab</a><br>Technical director: <a href="https://vimeo.com/cyrilmeroni" target="_blank" rel="noopener">Cyril Méroni</a><br>Managing director: Pierre Emmanuel Reviron<br>Producer: <a href="https://chroniques.org/" target="_blank" rel="noopener">Chroniques</a></p></div></li>
           </ul>
         </li>
         <li><span class="year">2017</span>
