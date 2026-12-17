@@ -84,6 +84,7 @@ html{scrollbar-gutter:stable}
 .brand{display:block;line-height:0}
 .mark{width:39px;height:26px;display:block;overflow:visible;fill:#fff;filter:drop-shadow(0 0 3px var(--glow))}
 .js-intro .mark{opacity:0}
+.js-intro .top::before{display:none}   /* az intró alatt nincs háttérelmosás a fejlécben: fölösleges munka a böngészőnek */
 .top nav{display:flex;gap:clamp(16px,3vw,36px);justify-self:end}
 .top nav a{position:relative;text-decoration:none;font-size:15px;font-weight:400;color:var(--soft);padding:6px 0;transition:color .3s}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
@@ -221,7 +222,7 @@ html{scrollbar-gutter:stable}
 .modes b{font-weight:400;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:.9em}
 .shot{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
 .shot img,.shot video{display:block;width:100%;height:auto;border-radius:4px;background:#0c0c0e}
-.clip{max-width:560px}
+.clip{max-width:none}   /* a videó a szövegoszlop teljes szélességében */
 .embed-box{position:relative;aspect-ratio:16/9;background:#0c0c0e;border-radius:4px;overflow:hidden}
 .embed-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* Ha a böngésző (pl. egy előnézet) letiltja a külső lejátszót, fehér üres keret helyett sötét doboz és rövid üzenet látszik */
@@ -240,6 +241,7 @@ html{scrollbar-gutter:stable}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:clamp(52px,8vw,96px);padding-top:26px;border-top:1px solid var(--line)}
 .case-nav button{font-weight:400;font-size:16px;color:var(--soft);transition:color .3s}
 .case-nav button:hover{color:var(--ink)}
+@media (max-width:640px){.case-nav{display:grid;grid-template-columns:1fr 1fr}.case-nav [data-step="-1"]{order:1;justify-self:start}.case-nav [data-step="1"]{order:2;justify-self:end}.case-nav #to-top{order:3;grid-column:1/-1;justify-self:center}}
 @media (max-width:760px){.case.is-active{grid-template-columns:1fr}.prose~.bleed{grid-column:1}.facts{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}}
 </style>
   <section class="cases" id="cases" aria-live="polite">
@@ -314,7 +316,7 @@ html{scrollbar-gutter:stable}
         <p class="lead">An astronomical light installation by László Zsolt Bordos on Al Faisaliah Tower in Riyadh. Sixty-four beam fixtures track the Moon, the planets and the stars in real time. I designed and programmed the control system in TouchDesigner.</p>
       </header>
       <figure class="shot bleed">
-        <img src="images/astrum-tower.jpg" width="1920" height="1080" alt="Al Faisaliah Tower at night with beams of light fanning out from below the globe at its top.">
+        <img loading="lazy" src="images/astrum-tower.jpg" width="1920" height="1080" alt="Al Faisaliah Tower at night with beams of light fanning out from below the globe at its top.">
         <figcaption class="mono">Al Faisaliah Tower, Riyadh · Photo: Marwan Khaled for NOOR</figcaption>
       </figure>
       <dl class="facts">
@@ -363,7 +365,7 @@ html{scrollbar-gutter:stable}
         <p class="lead">An interactive, real-time audiovisual installation based on Béla Bartók's Mikrokosmos. Visitors' movement is tracked by LiDAR and translated into stereoscopic 3D visuals and 4D sound, making the complete cycle playable with the body.</p>
       </header>
       <figure class="shot bleed">
-        <img src="images/mikrokozmosz-2-wide.jpg" width="1650" height="1280" style="object-position:88% 50%" alt="A person in 3D glasses reaches toward a glowing circular control projected on the wall, surrounded by orbit lines and points of light.">
+        <img loading="lazy" src="images/mikrokozmosz-2-wide.jpg" width="1650" height="1280" style="object-position:88% 50%" alt="A person in 3D glasses reaches toward a glowing circular control projected on the wall, surrounded by orbit lines and points of light.">
         <figcaption class="mono">Opening night at CODE, Veszprém · 27 November 2026</figcaption>
       </figure>
       <dl class="facts">
@@ -394,7 +396,7 @@ html{scrollbar-gutter:stable}
         <p>The piece was built for a Deep Space installation room, the format developed by Ars Electronica: a 7 × 4 m projected floor meeting a 7 × 4 m projected wall. The two surfaces form a single stereoscopic image that visitors stand inside, so the floor works as the playing field and the wall as its continuation in depth.</p>
         <p>LiDAR tracks the position and movement of the players, and this is what lets them interact with the notes of the selected Mikrokosmos piece. The notes travel across the floor towards the players in sequence; by standing in the right place at the right moment, they perform the piece from beginning to end.</p>
         <figure class="shot clip">
-          <video src="videos/mikrokozmosz-patch.mp4" poster="images/mikrokozmosz-patch-poster.jpg" controls playsinline preload="metadata" width="1080" height="1080" aria-label="Build log of the Mikrokozmosz TouchDesigner patch: operators and wires appear until the full network is assembled."></video>
+          <video src="videos/mikrokozmosz-patch.mp4" poster="images/mikrokozmosz-patch-poster.jpg" controls playsinline preload="none" width="1080" height="1080" aria-label="Build log of the Mikrokozmosz TouchDesigner patch: operators and wires appear until the full network is assembled."></video>
           <figcaption class="mono">Build log of the TouchDesigner patch · 490 operators, 262 wires, 47 networks</figcaption>
         </figure>
         <h3>On site</h3>
@@ -405,7 +407,7 @@ html{scrollbar-gutter:stable}
 
     <div class="case-nav">
       <button type="button" data-step="-1">← Previous work</button>
-      <button type="button" id="to-top">Back to the video ↑</button>
+      <button type="button" id="to-top">Back to the top ↑</button>
       <button type="button" data-step="1">Next work →</button>
     </div>
   </section>
@@ -453,6 +455,8 @@ html{scrollbar-gutter:stable}
 .more .pair img{margin:0}
 .more .credits{color:var(--muted);font-size:14px;line-height:1.7}
 .more .credits a{font-size:inherit;color:inherit}
+/* Sorkizárt leírások: a sorok jobb széle is egyenes. Az elválasztás tölti ki a sorokat, hogy ne legyenek nagy szóközök. */
+.case-head .lead,.prose p:not(.credit-line),.about-text p:not(.lead),.more p:not(.credits){text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}
 .more .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .more .trio img{margin:0}
 .more a{color:var(--soft);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
@@ -635,8 +639,10 @@ html{scrollbar-gutter:stable}
 <style>
 .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--gutter) 34px;border-top:1px solid var(--line)}
 .foot svg{width:42px;height:28px;fill:#fff;opacity:.85}
+.foot-top{display:block;padding:8px;margin:-8px;line-height:0}.foot-top svg{display:block}   /* nincs hover-animáció: az áttűnés alatt a böngésző pár képponttal elmozdította a logót */
 </style>
 <footer class="foot">
+  <button type="button" class="foot-top" aria-label="Back to the top">
   <svg viewBox="-4.45 -2.34 8.9 5.93" aria-hidden="true">
     <circle cx="-2.839" cy="-0.729" r="1"/><circle cx="2.839" cy="-0.729" r="1"/><circle cx="0" cy="1.449" r="1"/>
     <circle cx="-4.109" cy="-1.999" r=".162"/><circle cx="-1.569" cy="-1.999" r=".162"/>
@@ -644,7 +650,8 @@ html{scrollbar-gutter:stable}
     <circle cx="4.109" cy="-1.999" r=".162"/><circle cx="1.569" cy="0.541" r=".162"/>
     <circle cx="0" cy="3.245" r=".162"/>
   </svg>
-  <p class="mono">© 2026 András László Nagy</p>
+  </button>
+  <p class="mono">© <span id="year">2026</span> András László Nagy</p>
 </footer>
 
 <script>
@@ -1293,6 +1300,8 @@ $$('.case-nav [data-step]').forEach(btn => btn.addEventListener('click', () => {
   location.hash = ids[n];
 }));
 $('#to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: smooth }));
+$('#year').textContent = new Date().getFullYear();   // a lábléc évszáma mindig az aktuális év
+$('.foot-top').addEventListener('click', () => scrollTo({ top: 0, behavior: smooth }));
 
 /* ================= Útvonalak: #work, #about, #contact és a munkák azonosítói ================= */
 function show(name) {
@@ -1300,16 +1309,37 @@ function show(name) {
   for (const k in views) views[k].hidden = k !== name;
   $$('[data-nav]').forEach(n => { if (n.dataset.nav === name) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
 }
+/* Ami nem látszik (másik lap, másik projekt cikke), abban ne szóljon tovább videó */
+function stopMedia(root) {
+  $$('video', root).forEach(v => { if (!v.closest('.stage')) v.pause(); });
+  $$('iframe', root).forEach(f => {
+    const u = f.getAttribute('src') || '';
+    if (!u) return;
+    if (u.includes('vimeo.com')) { try { f.contentWindow.postMessage('{"method":"pause"}', '*'); } catch (err) {} }
+    else f.setAttribute('src', u);   // YouTube: újratöltés állítja meg
+  });
+}
+function stopHidden() {
+  for (const k in views) if (views[k].hidden) stopMedia(views[k]);
+  cases.forEach(c => { if (!c.classList.contains('is-active')) stopMedia(c); });
+}
 function route() {
   const h = location.hash.slice(1);
-  if (h === 'about' || h === 'contact') { show(h); scrollTo(0, 0); return; }
+  if (h === 'about' || h === 'contact') { show(h); stopHidden(); scrollTo(0, 0); return; }
   const wasWork = view === 'work';
   show('work');
   const i = ids.indexOf(h);
   if (i >= 0) { go(i); requestAnimationFrame(toCase); }
   else scrollTo({ top: 0, behavior: wasWork ? smooth : 'auto' });
+  stopHidden();
 }
 addEventListener('hashchange', route);
+/* A fenti logó, a név és a Work mindig a kezdőlap tetejére visz, akkor is, ha a cím nem változik (ilyenkor nincs hashchange) */
+$$('.brand, .name, [data-nav="work"]').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  if (location.hash !== '#work') history.pushState(null, '', '#work');
+  route();
+}));
 if (location.hash.length > 1) route();
 
 /* ================= Contact: cím másolása ================= */
@@ -1482,10 +1512,16 @@ function start() { cancelIntro = null; introRunning = false; reelLive = true; la
 function playIntro() {
   if (cancelIntro) cancelIntro();
   introRunning = true; root.classList.add('js-intro');
-  try { cancelIntro = intro(MOTION, start, () => { reelLive = true; }); }
+  // az intró alatt a háttérjelenet áll (egyszer előre ki van rajzolva): két teljes képernyős rajzolás egyszerre akadozást okozott
+  try { cancelIntro = intro(MOTION, start, () => {}); }
   catch (err) { window.introDone = true; root.classList.remove('js-intro'); start(); }
 }
-if (introRunning) playIntro();
+if (introRunning) {
+  // Csak akkor indul, amikor az oldal betöltött és a böngésző végzett az induló munkával, különben az első másodperc akadozik.
+  let begun = false;
+  const begin = () => { if (begun) return; begun = true; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(playIntro, 60))); };
+  if (document.readyState === 'complete') begin(); else { addEventListener('load', begin, { once: true }); setTimeout(begin, 1500); }
+}
 
 requestAnimationFrame(tick);
 })();
