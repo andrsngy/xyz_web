@@ -618,7 +618,7 @@ html{scrollbar-gutter:stable}
 .contact-row a:hover{text-decoration:underline}
 .contact-row button{transition:color .3s}
 .contact-row button:hover{color:var(--ink)}
-@media (max-width:620px){.contact-row{grid-template-columns:1fr;gap:6px}}
+@media (max-width:620px){.contact-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.contact-row>.mono:first-child{grid-column:1/-1}}   /* telefonon a felirat külön sorban, alatta a cím, a Copy vele egy sorban jobbra */
 </style>
 <div class="view" id="view-contact" hidden>
   <div class="page">
