@@ -205,9 +205,13 @@ html{scrollbar-gutter:stable}
 .cases{padding:clamp(64px,10vw,130px) var(--gutter) clamp(56px,8vw,100px);max-width:1180px;margin:0 auto}
 .case{display:none;scroll-margin-top:84px}
 .case.is-active{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,64ch);gap:clamp(36px,6vw,72px) clamp(32px,7vw,110px)}
-.case-head{grid-column:1/-1;display:flex;flex-direction:column;gap:18px}
-.case-head .lead{max-width:none}   /* a bevezető a nyitókép teljes szélességében fut */
-.case-head h2{font-size:clamp(32px,4.4vw,56px);font-weight:200;line-height:1.02;letter-spacing:-.015em}
+.case-head{grid-column:1/-1;display:block}
+/* a cím nem ismétlődik nagyban: a kis felirat sorában áll, ugyanazzal a betűvel („About the project · 01 · Polarity") */
+.case-head>.mono{display:inline}
+.case-head h2{display:inline;margin:0;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);line-height:inherit}
+.case-head h2::before{content:" · ";color:var(--muted)}
+/* a bevezető ugyanolyan betűvel, mint a cikk többi szövege, a nyitókép teljes szélességében */
+.case-head .lead{max-width:none;margin:16px 0 0;font-size:inherit;line-height:inherit;color:var(--soft)}
 .lead{font-size:clamp(19px,1.9vw,24px);line-height:1.42;color:var(--ink);max-width:34em}
 .facts{margin:0;display:flex;flex-direction:column;gap:20px;align-self:start;position:sticky;top:96px}
 .facts div{display:flex;flex-direction:column;gap:3px;padding-top:14px;border-top:1px solid var(--line)}
@@ -424,6 +428,7 @@ html{scrollbar-gutter:stable}
 .about-grid{display:grid;grid-template-columns:minmax(0,60ch) minmax(200px,1fr);gap:clamp(36px,7vw,110px)}
 .about-text{display:flex;flex-direction:column;gap:20px}
 .about-text p{color:var(--soft)}
+.page-head h1.mono{font-family:var(--mono);font-size:12px;font-weight:400;line-height:1.6;letter-spacing:.09em;margin:0}   /* az About lapon nincs nagy címsor, csak a kis felirat */
 .about-text .lead{color:var(--ink)}
 .tools{display:flex;flex-direction:column;gap:14px;align-self:start}
 .tools ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -470,12 +475,11 @@ html{scrollbar-gutter:stable}
 <div class="view" id="view-about" hidden>
   <div class="page">
     <header class="page-head">
-      <p class="mono">About</p>
-      <h1>I work with light, real-time images and interactive spaces.</h1>
+      <h1 class="mono">About</h1>
     </header>
     <div class="about-grid">
       <div class="about-text">
-        <p class="lead">I am a light and media artist working across kinetic light sculpture, projection mapping and interactive installation.</p>
+        <p>I am a light and media artist working across kinetic light sculpture, projection mapping and interactive installation.</p>
         <p>Since 2014 I have been building real-time systems in TouchDesigner for light sculptures, architectural projections, immersive spaces and live performances. My practice grows out of optical phenomena: how light behaves in space, and how a physical observation becomes an image.</p>
         <p>My work has been presented at festivals, museums and venues in Budapest, Helsinki, Amsterdam, Dubai, Riyadh, Marseille, Aix-en-Provence, Rome, Madrid and Melbourne, as independent pieces and in collaboration with other artists and studios.</p>
       </div>
@@ -608,6 +612,7 @@ html{scrollbar-gutter:stable}
 <!-- ============ CONTACT ============ -->
 <style>
 .contact-list{display:flex;flex-direction:column}
+#view-contact .page{gap:26px}   /* a „Contact" felirat alatt akkora hely, mint a két sor között */
 .contact-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
 .contact-row a{font-size:clamp(17px,1.5vw,20px);font-weight:200;text-decoration:none;overflow-wrap:anywhere;line-height:1.2}
 .contact-row a:hover{text-decoration:underline}
@@ -618,8 +623,7 @@ html{scrollbar-gutter:stable}
 <div class="view" id="view-contact" hidden>
   <div class="page">
     <header class="page-head">
-      <p class="mono">Contact</p>
-      <h1>Get in touch.</h1>
+      <h1 class="mono">Contact</h1>
     </header>
     <div class="contact-list">
       <div class="contact-row">
