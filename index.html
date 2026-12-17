@@ -205,7 +205,8 @@ html{scrollbar-gutter:stable}
 .cases{padding:clamp(64px,10vw,130px) var(--gutter) clamp(56px,8vw,100px);max-width:1180px;margin:0 auto}
 .case{display:none;scroll-margin-top:84px}
 .case.is-active{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,64ch);gap:clamp(36px,6vw,72px) clamp(32px,7vw,110px)}
-.case-head{grid-column:1/-1;display:flex;flex-direction:column;gap:18px;max-width:900px}
+.case-head{grid-column:1/-1;display:flex;flex-direction:column;gap:18px}
+.case-head .lead{max-width:none}   /* a bevezető a nyitókép teljes szélességében fut */
 .case-head h2{font-size:clamp(32px,4.4vw,56px);font-weight:200;line-height:1.02;letter-spacing:-.015em}
 .lead{font-size:clamp(19px,1.9vw,24px);line-height:1.42;color:var(--ink);max-width:34em}
 .facts{margin:0;display:flex;flex-direction:column;gap:20px;align-self:start;position:sticky;top:96px}
@@ -242,7 +243,8 @@ html{scrollbar-gutter:stable}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:clamp(52px,8vw,96px);padding-top:26px;border-top:1px solid var(--line)}
 .case-nav button{font-weight:400;font-size:16px;color:var(--soft);transition:color .3s}
 .case-nav button:hover{color:var(--ink)}
-@media (max-width:640px){.case-nav{display:grid;grid-template-columns:1fr 1fr}.case-nav [data-step="-1"]{order:1;justify-self:start}.case-nav [data-step="1"]{order:2;justify-self:end}.case-nav #to-top{order:3;grid-column:1/-1;justify-self:center}}
+@media (max-width:640px){.case-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px 10px}.case-nav [data-step="-1"]{justify-self:start}.case-nav [data-step="1"]{justify-self:end}.case-nav #to-top{justify-self:center;padding:6px 12px;margin:-6px 0}.case-nav #to-top span{display:none}}
+@media (max-width:350px){.case-nav{grid-template-columns:auto 1fr auto}.case-nav button{white-space:nowrap}}   /* telefonon a középső gombból csak a nyíl marad */
 @media (max-width:760px){.case.is-active{grid-template-columns:1fr}.prose~.bleed{grid-column:1}.facts{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}}
 </style>
   <section class="cases" id="cases" aria-live="polite">
@@ -408,7 +410,7 @@ html{scrollbar-gutter:stable}
 
     <div class="case-nav">
       <button type="button" data-step="-1">← Previous work</button>
-      <button type="button" id="to-top">Back to the top ↑</button>
+      <button type="button" id="to-top" aria-label="Back to the top"><span>Back to the top </span>↑</button>
       <button type="button" data-step="1">Next work →</button>
     </div>
   </section>
@@ -1235,16 +1237,29 @@ addEventListener('blur', () => { hover = false; });
 // Balra-jobbra döntés = vízszintes egérmozgás, előre-hátra döntés = függőleges; a kiinduló tartás számít középnek.
 (() => {
   if (!matchMedia('(pointer: coarse)').matches || !('DeviceOrientationEvent' in window)) return;
-  let b0 = null, px = -1, py = -1;
-  const cl = v => Math.max(-1, Math.min(1, v));
+  // A beta/gamma szögek bizonyos tartásnál (álló telefon, nagyobb döntés) előjelet váltanak és 180 fokot ugranak: ettől ugrott át a középpont a sarokba.
+  // Ezért a szögekből a nehézségi irányt számoljuk ki (ez folytonos), és abból a két dőlést; a kiinduló tartás számít középnek.
+  let r0 = null, p0 = null, ang0 = null, px = -1, py = -1, fx = 0.5, fy = 0.5, skipped = 0;
+  const cl = v => Math.max(-1, Math.min(1, v)), D2R = Math.PI / 180;
+  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));   // -180..180 fok közé
   const on = e => {
     if (e.gamma == null || e.beta == null) return;
     const sc = reel.activeScene(); if (!sc || view !== 'work' || scrollY > innerHeight * 0.6) return;
-    if (b0 === null) b0 = e.beta;
-    const x = 0.5 + cl(e.gamma / 32) * 0.5, y = 0.5 + cl((e.beta - b0) / 28) * 0.5;
-    if (Math.abs(x - px) + Math.abs(y - py) < 0.006) return;   // ha a telefon nyugalomban van, a háttér magától animálódik tovább
-    px = x; py = y; const r = stage.getBoundingClientRect();
-    sc.move({ clientX: r.left + x * r.width, clientY: r.top + y * r.height });
+    const be = e.beta * D2R, ga = e.gamma * D2R;
+    const gx = Math.cos(be) * Math.sin(ga), gy = Math.sin(be), gz = Math.cos(be) * Math.cos(ga);
+    // oldalra dőlés: a nevezőben a gy egy része is benne van, így majdnem függőlegesen tartott telefonnál sem válik bizonytalanná
+    const roll = Math.atan2(gx, Math.hypot(gz, 0.5 * gy)), pitch = Math.asin(cl(gy));   // előre-hátra dőlés: független az oldalra döntéstől
+    const ang = (screen.orientation && screen.orientation.angle) || 0;
+    if (r0 === null || ang !== ang0) { r0 = roll; p0 = pitch; ang0 = ang; }   // elforgatott kijelzőnél új közép
+    let dx = wrap(roll - r0) / D2R, dy = wrap(pitch - p0) / D2R;
+    if (ang === 90) [dx, dy] = [dy, -dx]; else if (ang === 270 || ang === -90) [dx, dy] = [-dy, dx]; else if (ang === 180) [dx, dy] = [-dx, -dy];
+    const tx = 0.5 + cl(dx / 32) * 0.5, ty = 0.5 + cl(dy / 28) * 0.5;
+    if (Math.hypot(tx - fx, ty - fy) > 0.45 && ++skipped < 4) return;   // egy-két hibás mérés miatt ne ugorjon át a kép másik felére
+    skipped = 0;
+    fx += (tx - fx) * 0.35; fy += (ty - fy) * 0.35;      // finom követés, a szenzor remegése nélkül
+    if (Math.abs(fx - px) + Math.abs(fy - py) < 0.004) return;   // ha a telefon nyugalomban van, a háttér magától animálódik tovább
+    px = fx; py = fy; const r = stage.getBoundingClientRect();
+    sc.move({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height });
   };
   const start = () => addEventListener('deviceorientation', on);
   if (typeof DeviceOrientationEvent.requestPermission === 'function') {
