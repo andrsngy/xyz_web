@@ -232,6 +232,7 @@ html{scrollbar-gutter:stable}
 .bleed{grid-column:1/-1;margin:0;width:100%}
 .bleed img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .bleed.whole img{aspect-ratio:auto}   /* a teljes kép látszik, semmi nincs levágva belőle */
+.prose~.bleed{grid-column:2}   /* a szöveg utáni kép a szövegoszlopban marad, így a bal oldali, görgetéskor megálló adatoszlop nem csúszik rá */
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .shots .shot{margin:0}
 .frame{margin:10px 0 0;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:4px}
@@ -239,7 +240,7 @@ html{scrollbar-gutter:stable}
 .case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:clamp(52px,8vw,96px);padding-top:26px;border-top:1px solid var(--line)}
 .case-nav button{font-weight:400;font-size:16px;color:var(--soft);transition:color .3s}
 .case-nav button:hover{color:var(--ink)}
-@media (max-width:760px){.case.is-active{grid-template-columns:1fr}.facts{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}}
+@media (max-width:760px){.case.is-active{grid-template-columns:1fr}.prose~.bleed{grid-column:1}.facts{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}}
 </style>
   <section class="cases" id="cases" aria-live="polite">
 
