@@ -51,10 +51,23 @@ p{margin:0}
 <style>
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 main,.foot{position:relative;z-index:1}   /* a tartalom a csillagok fölött */
+/* ============ ÁRAMKÖR-VONAL: egyetlen vezeték, amely végigkígyózik a lap szövegtömbjei között ============ */
+body{position:relative}
+#circuit{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease}
+#circuit.is-on{opacity:1}
+#circuit .tr{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
+#circuit .via{fill:#050506;stroke:rgba(255,255,255,.42);stroke-width:1}
+#circuit .pad{fill:rgba(255,255,255,.5)}
+/* a vonalon vándorló fény: tizenkét egymásra rajzolt, egyre rövidebb és halvány szakasz (a hosszukat és az erejüket a script adja), így a széle lépcsők nélkül, simán mosódik el */
+#circuit .pulse{fill:none;stroke:#fff;stroke-width:1.2;animation:circFlow 9s linear infinite}
+@keyframes circFlow{from{stroke-dashoffset:calc(1522px + var(--o))}to{stroke-dashoffset:var(--o)}}
+@media (prefers-reduced-motion:reduce){#circuit .pulse{display:none}}
+.js-intro #circuit{display:none}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 main{flex:1 0 auto}   /* rövid oldalon (pl. Contact) is a lap aljára kerül a lábléc a logóval és a névvel */
 </style>
 <canvas id="stars" aria-hidden="true"></canvas>
+<svg id="circuit" aria-hidden="true"></svg>
 
 <!-- ============ INTRÓ: a logó mint bolygórendszer ============ -->
 <style>
@@ -1369,14 +1382,100 @@ function stopHidden() {
 }
 function route() {
   const h = location.hash.slice(1);
-  if (h === 'about' || h === 'contact') { show(h); stopHidden(); scrollTo(0, 0); return; }
+  if (h === 'about' || h === 'contact') { show(h); stopHidden(); scrollTo(0, 0); circuit.refresh(); return; }
   const wasWork = view === 'work';
   show('work');
   const i = ids.indexOf(h);
   if (i >= 0) { go(i); requestAnimationFrame(toCase); }
   else scrollTo({ top: 0, behavior: wasWork ? smooth : 'auto' });
-  stopHidden();
+  stopHidden(); circuit.refresh();
 }
+
+/* ============ ÁRAMKÖR-VONAL ============
+   Egyetlen folytonos vezeték hálózza be a lap szövegeit: a lap széléről indul, lefut egy tömbcsoport egyik oldalán,
+   a következő nagyobb résben átmegy a túloldalra, ott fut tovább, és így tovább a lap aljáig, ahol kifut a szélen.
+   A sarkok 45 fokban le vannak törve, minden csoporthoz egy rövid leágazás (érintkező) kapcsolódik, a vonalon fénypontok futnak végig. */
+const circuit = (() => {
+  const svg = $('#circuit'); if (!svg) return { refresh() {} };
+  const SEL = 'h1,h2,h3,p,li,figure,dl,ol,ul,video,.embed-box,.case-nav,.contact-row,.credit-line';
+  let timer = 0, lastKey = '';
+  function build() {
+    const W = document.documentElement.clientWidth, H = Math.max(document.body.scrollHeight, innerHeight), sy = scrollY, root = views[view];
+    const key = view + '|' + location.hash + '|' + W + '|' + H; if (key === lastKey) return; lastKey = key;
+    // 1) a látható tömbök
+    const all = [];
+    const add = (e, sep) => { const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return; all.push({ l: r.left, t: r.top + sy, r: r.right, b: r.bottom + sy, sep }); };
+    $$(SEL, root).forEach(e => {
+      if (e.closest('.stage') || e.parentElement.closest(SEL)) return;
+      if (e.matches('.timeline')) { [...e.children].forEach(li => add(li, true)); return; }   // az évek külön csoportok, a vonal az elválasztójukon megy át
+      add(e, false);
+    });
+    if (!all.length) { svg.innerHTML = ''; return; }
+    all.sort((a, b) => a.t - b.t);
+    // 2) a fő folyam: egymás mellett álló tömbök közül a szélesebb marad, a keskenyebb (oldalsó oszlop) csak akadály
+    const flow = [], side = [];
+    for (const X of all) {
+      const Y = flow.length ? flow[flow.length - 1] : null;
+      if (Y && Math.min(X.b, Y.b) - Math.max(X.t, Y.t) > 0.3 * Math.min(X.b - X.t, Y.b - Y.t)) {
+        if (X.r - X.l > Y.r - Y.l) { side.push(Y); flow[flow.length - 1] = X; } else side.push(X);
+      } else flow.push(X);
+    }
+    // 3) csoportok: a kis résű szomszédok (egy szakasz bekezdései) együtt maradnak
+    const groups = [];
+    for (const X of flow) {
+      const g = groups[groups.length - 1];
+      if (g && !X.sep && X.t - g.b < 26) { g.l = Math.min(g.l, X.l); g.r = Math.max(g.r, X.r); g.b = Math.max(g.b, X.b); }
+      else groups.push({ l: X.l, t: X.t, r: X.r, b: X.b, sep: X.sep });
+    }
+    const st = $('.stage', root), top0 = st && st.getBoundingClientRect().height ? st.getBoundingClientRect().bottom + sy : 78;
+    const foot = $('.foot'), bottom0 = foot ? foot.getBoundingClientRect().top + sy : H;
+    const gut = groups[0].l, M = Math.max(8, Math.min(26, gut / 2));   // a vonal távolsága a szövegtől
+    const railR = Math.max(...groups.map(g => g.r));   // a jobb oldali szakaszok mind ugyanazon a függőlegesen futnak, a tartalom jobb széle mellett
+    // egy oldalsó tömb se kerüljön a függőleges szakasz útjába
+    const sideX = (g, right, y0, y1) => {
+      let x = right ? Math.min(W - 6, railR + M) : Math.max(6, g.l - M);
+      for (const s of side) { if (s.b < y0 || s.t > y1) continue;
+        if (right && s.l >= g.r - 2 && s.r > x - 10 && s.l < x + 10) x = Math.max(g.r + 6, (g.r + s.l) / 2);
+        if (!right && s.r <= g.l + 2 && s.r > x - 10) x = Math.min(g.l - 6, (g.l + s.r) / 2); }
+      return Math.round(x) + 0.5;
+    };
+    // 4) az átmenetek magassága két csoport között
+    const ys = [Math.round(Math.max(top0 + 14, Math.min(groups[0].t - 14, (top0 + groups[0].t) / 2))) + 0.5];
+    for (let k = 0; k < groups.length - 1; k++) { const A = groups[k], B = groups[k + 1]; 
+      let lo = A.b; for (const s of side) if (s.b > lo && s.b < B.t - 8 && s.t < B.t && s.b > A.t) lo = s.b;   // az oldalsó oszlop alja alatt megy át
+      ys.push(B.sep ? Math.round(B.t) + 0.5 : Math.round((lo + B.t) / 2) + 0.5); }
+    const last = groups[groups.length - 1]; ys.push(Math.round(Math.min(last.b + 28, Math.max(last.b + 10, (last.b + bottom0) / 2))) + 0.5);
+    // 5) a kígyózó út pontjai
+    const pts = [[-2, ys[0]]], pins = [];
+    for (let k = 0; k < groups.length; k++) {
+      const right = k % 2 === 0, x = sideX(groups[k], right, ys[k], ys[k + 1]);
+      pts.push([x, ys[k]], [x, ys[k + 1]]);
+      const py = Math.round(Math.min(groups[k].t + 16, (groups[k].t + groups[k].b) / 2)) + 0.5, edge = right ? x - M : groups[k].l;
+      if (py > ys[k] + 14 && py < ys[k + 1] - 14) pins.push([x, py, Math.abs(x - edge) > 14 ? (right ? edge + 6 : edge - 6) : x]);
+    }
+    pts.push([groups.length % 2 === 0 ? W + 2 : -2, ys[ys.length - 1]]);
+    // 6) letört sarkok
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x, y] = pts[i], [px, py] = pts[i - 1], [nx, ny] = pts[i + 1];
+      const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y), c = Math.min(W < 700 ? 6 : 12, l1 / 2, l2 / 2);
+      if (c < 1) continue;
+      d += 'L' + (x + (px - x) / l1 * c) + ' ' + (y + (py - y) / l1 * c) + 'L' + (x + (nx - x) / l2 * c) + ' ' + (y + (ny - y) / l2 * c);
+    }
+    d += 'L' + pts[pts.length - 1][0] + ' ' + pts[pts.length - 1][1];
+    // haranggörbe szerinti fényerő a fény közepétől kifelé: közepén 0,62, 60 képpontnál már alig látszik
+    const f = x => 0.62 * Math.exp(-(x / 26) * (x / 26)), glow = [];
+    for (let x = 66, prev = 0; x >= 3; x -= 5.25) { const v = f(x); glow.push([Math.round(x * 2), +(v - prev).toFixed(4)]); prev = v; }
+    svg.style.height = H + 'px';
+    svg.innerHTML = '<path class="tr" d="' + d + '"/>' + glow.map(([len, op]) => '<path class="pulse" style="stroke-opacity:' + op + ';stroke-dasharray:' + len + ' ' + (1522 - len) + ';--o:' + len / 2 + 'px" d="' + d + '"/>').join('') +
+      pins.map(p => (p[2] !== p[0] ? '<path class="tr" d="M' + p[0] + ' ' + p[1] + 'L' + p[2] + ' ' + p[1] + '"/><circle class="pad" cx="' + p[2] + '" cy="' + p[1] + '" r="2"/>' : '') + '<circle class="via" cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>').join('');
+    svg.classList.add('is-on');
+  }
+  const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { try { build(); } catch (err) {} }, 180); };
+  addEventListener('resize', refresh); addEventListener('load', refresh);
+  if (window.ResizeObserver) new ResizeObserver(refresh).observe($('main'));   // lenyitott sor, betöltődő kép: a lap magassága változik
+  return { refresh };
+})();
 addEventListener('hashchange', route);
 /* A fenti logó, a név és a Work mindig a kezdőlap tetejére visz, akkor is, ha a cím nem változik (ilyenkor nincs hashchange) */
 $$('.brand, .name, [data-nav="work"]').forEach(el => el.addEventListener('click', e => {
