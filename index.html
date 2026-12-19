@@ -31,10 +31,10 @@
 <style>
 /* Egy téma, szándékosan: fekete űr, fehér fény, mint a logón. Elrendezés: teljes képernyős színpad, alatta egy olvasóhasáb. */
 :root{color-scheme:dark;--bg:#050506;--ink:#f3f2ee;--soft:#bcbbb6;--muted:#82817c;--line:rgba(255,255,255,.14);--glow:rgba(255,255,255,.6);
-  --display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--gutter:clamp(18px,4.5vw,64px)}
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--gutter:clamp(28px,4.5vw,64px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:var(--display);font-weight:300;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--display);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--ink);outline-offset:5px;border-radius:2px}
@@ -53,11 +53,13 @@ p{margin:0}
 main,.foot{position:relative;z-index:1}   /* a tartalom a csillagok fölött */
 /* ============ ÁRAMKÖR-VONAL: egyetlen vezeték, amely végigkígyózik a lap szövegtömbjei között ============ */
 body{position:relative}
+@media (max-width:640px){body{font-size:15px}}   /* telefonon a szöveg kisebb, a szélein több a hely a vonalnak */
 #circuit{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease}
 #circuit.is-on{opacity:1}
 #circuit .tr{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
 #circuit .via{fill:#050506;stroke:rgba(255,255,255,.42);stroke-width:1}
-#circuit .pad{fill:rgba(255,255,255,.5)}
+#circuit .end{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1}
+#circuit .end.node{fill:#050506;stroke:rgba(255,255,255,.55)}   /* a vonalra ülő kör: kitöltve, hogy a vonal ne látsszon át rajta */
 /* a vonalon vándorló fény: tizenkét egymásra rajzolt, egyre rövidebb és halvány szakasz (a hosszukat és az erejüket a script adja), így a széle lépcsők nélkül, simán mosódik el */
 #circuit .pulse{fill:none;stroke:#fff;stroke-width:1.2;animation:circFlow 9s linear infinite}
 @keyframes circFlow{from{stroke-dashoffset:calc(1522px + var(--o))}to{stroke-dashoffset:var(--o)}}
@@ -148,8 +150,8 @@ html{scrollbar-gutter:stable}
   display:flex;flex-direction:column;gap:14px;align-items:flex-start;
   opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .7s,visibility 0s .7s}
 .slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 1s .35s,transform 1s .35s,visibility 0s}
-.slide h2{font-size:clamp(36px,5.6vw,76px);font-weight:200;line-height:.98;letter-spacing:-.02em}
-.slide-line{font-size:clamp(17px,1.7vw,22px);color:var(--soft);max-width:46ch;line-height:1.45}
+.slide h2{font-size:clamp(28px,4.2vw,58px);font-weight:200;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;letter-spacing:.05em}   /* a kiemelt projektek címe nagybetűs, kicsit kisebb */
+.slide-line{font-size:clamp(15px,1.45vw,19px);color:var(--soft);max-width:46ch;line-height:1.45}
 .slide-more{margin-top:-3px;display:inline-block;font-weight:300;font-size:16px;line-height:1.2;color:var(--soft);padding:0 0 8px;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(255,255,255,.45);transition:color .3s,text-decoration-color .3s}
 .slide-more:hover{color:var(--ink);text-decoration-color:#fff}
@@ -239,16 +241,17 @@ html{scrollbar-gutter:stable}
 .lead{font-size:clamp(19px,1.9vw,24px);line-height:1.42;color:var(--ink);max-width:34em}
 .facts{margin:0;display:flex;flex-direction:column;gap:20px;align-self:start;position:sticky;top:96px}
 .facts div{display:flex;flex-direction:column;gap:3px;padding-top:14px;border-top:1px solid var(--line)}
-.facts dd{margin:0;font-size:16px;font-weight:400;line-height:1.4}
+.facts dd{margin:0;font-size:15px;font-weight:400;line-height:1.4}
 .prose{display:flex;flex-direction:column;gap:20px;min-width:0}
-.prose h3{font-size:26px;font-weight:300;margin-top:28px}
+/* a fejezetcímek ugyanazzal a kis, nagybetűs írásmóddal, mint a cikk első sora */
+.prose h3{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);line-height:1.6;margin-top:28px}
 .prose h3:first-child{margin-top:0}
 .prose p{color:var(--soft)}
 .todo{position:relative;padding-left:20px;color:var(--muted)!important;font-style:italic}
 .todo::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;border:1px solid var(--muted)}
 .modes{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
 .modes li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);color:var(--soft)}
-.modes li:last-child{border-bottom:1px solid var(--line)}
+/* az utolsó sor alatt nincs vonal: ott a kígyózó vonal megy át */
 .modes b{font-weight:400;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-size:.9em}
 .shot{margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
 .shot img,.shot video{display:block;width:100%;height:auto;border-radius:4px;background:#0c0c0e}
@@ -268,8 +271,8 @@ html{scrollbar-gutter:stable}
 .shots .shot{margin:0}
 .frame{margin:10px 0 0;aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);border-radius:4px}
 .draft-note{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:clamp(36px,6vw,72px)}
-.case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:clamp(52px,8vw,96px);padding-top:26px;border-top:1px solid var(--line)}
-.case-nav button{font-weight:400;font-size:16px;color:var(--soft);transition:color .3s}
+.case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:clamp(52px,8vw,96px);padding-top:0}   /* nincs külön elválasztó: fölötte a kígyózó vonal fut ki a lap szélére */
+.case-nav button{font-weight:400;font-size:15px;color:var(--soft);transition:color .3s}
 .case-nav button:hover{color:var(--ink)}
 @media (max-width:640px){.case-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px 10px}.case-nav [data-step="-1"]{justify-self:start}.case-nav [data-step="1"]{justify-self:end}.case-nav #to-top{justify-self:center;padding:6px 12px;margin:-6px 0}.case-nav #to-top span{display:none}}
 @media (max-width:350px){.case-nav{grid-template-columns:auto 1fr auto}.case-nav button{white-space:nowrap}}   /* telefonon a középső gombból csak a nyíl marad */
@@ -446,7 +449,7 @@ html{scrollbar-gutter:stable}
 
 <!-- ============ ABOUT ============ -->
 <style>
-.page{max-width:1180px;margin:0 auto;padding:clamp(130px,18vh,190px) var(--gutter) clamp(64px,9vw,110px);display:flex;flex-direction:column;gap:clamp(44px,7vw,84px)}
+.page{max-width:1180px;margin:0 auto;padding:104px var(--gutter) clamp(64px,9vw,110px);display:flex;flex-direction:column;gap:clamp(44px,7vw,84px)}
 .page-head{display:flex;flex-direction:column;gap:20px}
 .page-head h1{font-size:clamp(32px,4.6vw,60px);font-weight:200;line-height:1.02;letter-spacing:-.02em;max-width:14em}
 .about-grid{display:grid;grid-template-columns:minmax(0,60ch) minmax(200px,1fr);gap:clamp(36px,7vw,110px)}
@@ -456,10 +459,10 @@ html{scrollbar-gutter:stable}
 .about-text .lead{color:var(--ink)}
 .tools{display:flex;flex-direction:column;gap:14px;align-self:start}
 .tools ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tools li{padding:11px 0;border-top:1px solid var(--line);font-weight:400;font-size:16px}
+.tools li{padding:11px 0;border-top:1px solid var(--line);font-weight:400;font-size:15px}
 .timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .timeline>li{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
-.timeline .year{font-size:26px;font-weight:200;font-variant-numeric:tabular-nums}
+.timeline .year{font-size:22px;font-weight:200;font-variant-numeric:tabular-nums}
 .timeline p{color:var(--soft)}
 .section-title{display:flex;flex-direction:column;gap:18px}
 .tl-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -480,7 +483,7 @@ html{scrollbar-gutter:stable}
 .tl-items.nodate .more{grid-column:1}
 .tl-items li.is-open .more{display:block;animation:moreIn .45s ease both}
 @keyframes moreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.more p{color:var(--soft);font-size:15px;line-height:1.55;margin:0 0 12px}
+.more p{color:var(--soft);font-size:14px;line-height:1.55;margin:0 0 12px}
 .more img,.more video{display:block;width:100%;height:auto;border-radius:4px;margin:0 0 12px}
 .more .embed-box{margin:0 0 12px}
 .more .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
@@ -620,29 +623,24 @@ html{scrollbar-gutter:stable}
         </li>
       </ol>
     </section>
-    <section class="section-title" aria-labelledby="st">
-      <p class="mono" id="st">Studies</p>
-      <ol class="timeline">
-        <li><span class="year">2012–2014</span>
-          <ul class="tl-items">
-            <li><span class="mono">All year</span><p><b>Audio engineering</b></p></li>
-          </ul>
-        </li>
-      </ol>
-    </section>
   </div>
 </div>
 
 <!-- ============ CONTACT ============ -->
 <style>
-.contact-list{display:flex;flex-direction:column}
-#view-contact .page{gap:26px}   /* a „Contact" felirat alatt akkora hely, mint a két sor között */
-.contact-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
-.contact-row a{font-size:clamp(17px,1.5vw,20px);font-weight:200;text-decoration:none;overflow-wrap:anywhere;line-height:1.2}
-.contact-row a:hover{text-decoration:underline}
+/* CONTACT: a két elérhetőség nagy betűvel a lap közepén; a bal oldalukon a kígyózó vonal fut le, és egy-egy körben áll meg mellettük */
+main{display:flex;flex-direction:column}
+#view-contact:not([hidden]){flex:1;display:flex;flex-direction:column}
+#view-contact .page{flex:1;width:100%;gap:26px}
+#view-about .page-head{margin-bottom:calc(26px - clamp(44px,7vw,84px))}   /* az About felirat alatt ugyanakkora hely, mint a Contact alatt */
+.contact-list{display:flex;flex-direction:column;gap:30px;margin:auto 0}
+.contact-row{display:flex;flex-direction:column;gap:5px;padding-left:30px}   /* a bal oldali hely a vonal körének */
+.contact-val{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+.contact-row a{font-size:inherit;font-weight:300;text-decoration:none;overflow-wrap:anywhere;line-height:1.4}   /* ugyanakkora betű, mint a leírások szövege */
+.contact-row a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .contact-row button{transition:color .3s}
 .contact-row button:hover{color:var(--ink)}
-@media (max-width:620px){.contact-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.contact-row>.mono:first-child{grid-column:1/-1}}   /* telefonon a felirat külön sorban, alatta a cím, a Copy vele egy sorban jobbra */
+@media (max-width:640px){.contact-row{padding-left:26px}}
 </style>
 <div class="view" id="view-contact" hidden>
   <div class="page">
@@ -652,13 +650,11 @@ html{scrollbar-gutter:stable}
     <div class="contact-list">
       <div class="contact-row">
         <span class="mono">E-mail</span>
-        <a id="mail" href="mailto:info@andrasnagy.xyz">info@andrasnagy.xyz</a>
-        <button id="copy" class="mono" type="button">Copy</button>
+        <div class="contact-val"><a id="mail" href="mailto:info@andrasnagy.xyz">info@andrasnagy.xyz</a><button id="copy" class="mono" type="button">Copy</button></div>
       </div>
       <div class="contact-row">
         <span class="mono">Instagram</span>
-        <a href="https://www.instagram.com/andrasnagy.xyz/" target="_blank" rel="noopener">@andrasnagy.xyz</a>
-        <span></span>
+        <div class="contact-val"><a href="https://www.instagram.com/andrasnagy.xyz/" target="_blank" rel="noopener">@andrasnagy.xyz</a></div>
       </div>
     </div>
   </div>
@@ -1230,6 +1226,7 @@ function go(i) {
   current = i;
   slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
   cases.forEach((c, k) => c.classList.toggle('is-active', k === i));
+  if (window.circuitRefresh) window.circuitRefresh();   // másik projekt cikke látszik: a vonalat újra kell rajzolni hozzá
   dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   reel.to(i, performance.now());
 }
@@ -1397,16 +1394,66 @@ function route() {
    A sarkok 45 fokban le vannak törve, minden csoporthoz egy rövid leágazás (érintkező) kapcsolódik, a vonalon fénypontok futnak végig. */
 const circuit = (() => {
   const svg = $('#circuit'); if (!svg) return { refresh() {} };
-  const SEL = 'h1,h2,h3,p,li,figure,dl,ol,ul,video,.embed-box,.case-nav,.contact-row,.credit-line';
+  const SEL = 'h1,h2,h3,p,li,figure,dl,ol,ul,video,.embed-box,.contact-row,.credit-line';
   let timer = 0, lastKey = '';
+  const tries = {};   // hányszor igazítottunk térközt egy lapon (biztosíték a végtelen kör ellen)
+  const circuit_ctx = document.createElement('canvas').getContext('2d');   // csak betűméréshez
   function build() {
-    const W = document.documentElement.clientWidth, H = Math.max(document.body.scrollHeight, innerHeight), sy = scrollY, root = views[view];
-    const key = view + '|' + location.hash + '|' + W + '|' + H; if (key === lastKey) return; lastKey = key;
+    // a lap magassága a lábléc aljáig tart: magát a rajzot nem számoljuk bele, különben egy korábbi, hosszabb rajz nyújtaná a lapot
+    const W = Math.round(document.body.getBoundingClientRect().width), sy = scrollY, root = views[view], ft = $('.foot');   // a rajz pontosan ilyen széles: a görgetősáv helye nem számít bele
+    const H = Math.max(innerHeight, Math.ceil(ft ? ft.getBoundingClientRect().bottom + sy : document.body.scrollHeight));
+    const act = $('.case.is-active'), key = view + '|' + (act ? act.id : '') + '|' + W + '|' + H; if (key === lastKey) return; lastKey = key;
     // 1) a látható tömbök
     const all = [];
-    const add = (e, sep) => { const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return; all.push({ l: r.left, t: r.top + sy, r: r.right, b: r.bottom + sy, sep }); };
+    // A tömb „látható" széle: szövegnél nem a sordoboz, hanem a nagybetűk teteje és az alapvonal, képnél a kép széle.
+    // Így a vonal pontosan a két szomszédos tömb között látszó rés felén fut.
+    const cx2 = circuit_ctx, TEXT = 'p,h1,h2,h3,dt,dd,figcaption,span,b,a,button';
+    // egy elem első (vagy utolsó) látható szövegsorának nagybetű-teteje (vagy alapvonala), képernyő-koordinátában; null, ha nincs benne látható szöveg
+    const textEdge = (e, top) => {
+      const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), rg = document.createRange(); let n, pick = null, rc = null;
+      while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; rg.selectNodeContents(n); const rs = rg.getClientRects(); if (!rs.length || !rs[0].width) continue;
+        pick = n; rc = top ? rs[0] : rs[rs.length - 1]; if (top) break; }
+      if (!pick) return null;
+      const cs = getComputedStyle(pick.parentElement); cx2.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      const m = cx2.measureText('H');
+      return top ? rc.top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent : rc.bottom - m.fontBoundingBoxDescent; };
+    const ink = (el, top) => { const r = el.getBoundingClientRect(), v = textEdge(el, top); return v === null ? 0 : top ? v - r.top : r.bottom - v; };
+    const edgeLine = (e, side) => [e, side === 'Top' ? e.firstElementChild : e.lastElementChild].some(x => x && parseFloat(getComputedStyle(x)['border' + side + 'Width']) > 0);   // a szélén látható elválasztó vonal van
+    const add = (e, sep) => { const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
+      let ti = 0, bi = 0;
+      if (e.matches('figure,video,.embed-box')) { const fc = e.matches('figure') && e.querySelector('figcaption'); if (fc) bi = r.bottom - fc.getBoundingClientRect().bottom + ink(fc, false); }
+      else { if (!edgeLine(e, 'Top')) ti = ink(e, true); if (!edgeLine(e, 'Bottom')) bi = ink(e, false); }
+      all.push({ l: r.left, t: r.top + sy + ti, r: r.right, b: r.bottom + sy - bi, rt: r.top + sy, rb: r.bottom + sy, sep, par: e.parentElement, el: e }); };
+    // letört sarkú út a pontokból
+    const pathOf = pts => { let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i], [px, py] = pts[i - 1], [nx, ny] = pts[i + 1];
+        const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y), c = Math.min(W < 700 ? 6 : 12, l1 / 2, l2 / 2); if (c < 1) continue;
+        d += 'L' + (x + (px - x) / l1 * c) + ' ' + (y + (py - y) / l1 * c) + 'L' + (x + (nx - x) / l2 * c) + ' ' + (y + (ny - y) / l2 * c); }
+      return d + 'L' + pts[pts.length - 1][0] + ' ' + pts[pts.length - 1][1]; };
+    // a vonal, a rajta vándorló fények és a körök kirajzolása; circles: [x, y, kitöltött-e]
+    const paint = (d, circles) => {
+      const f = x => 0.62 * Math.exp(-(x / 26) * (x / 26)), glow = [];   // haranggörbe szerinti fényerő a fény közepétől kifelé
+      for (let x = 66, prev = 0; x >= 3; x -= 5.25) { const v = f(x); glow.push([Math.round(x * 2), +(v - prev).toFixed(4)]); prev = v; }
+      svg.style.height = H + 'px';
+      svg.innerHTML = '<path class="tr" d="' + d + '"/>' + glow.map(([len, op]) => '<path class="pulse" style="stroke-opacity:' + op + ';stroke-dasharray:' + len + ' ' + (1522 - len) + ';--o:' + len / 2 + 'px" d="' + d + '"/>').join('') +
+        circles.map(c => '<circle class="end' + (c[2] ? ' node' : '') + '" cx="' + c[0] + '" cy="' + c[1] + '" r="' + RE0 + '"/>').join('');
+      svg.classList.add('is-on'); };
+    const RE0 = W < 700 ? 4 : 6;   // a körök sugara
+    // CONTACT: a vonal a cím mellől indul, a jobb szélen lefut, a két elérhetőség fölött átmegy balra, és a bal oldalon lefelé haladva
+    // két körön megy át: az első mellett az e-mail-cím áll, a másodiknál (a vonal vége) az Instagram.
+    const rows = view === 'contact' ? $$('.contact-row', root).filter(e => e.getClientRects().length) : [];
+    if (rows.length) {
+      const tEl = $('.page-head h1', root), rg = document.createRange(); rg.selectNodeContents(tEl); const tr = rg.getBoundingClientRect();
+      const y0 = Math.round((tr.top + tr.bottom) / 2 + sy) + 0.5, sx = Math.round(tr.right + 14 + RE0) + 0.5, lst = rows[0].parentElement.getBoundingClientRect();
+      const gut = lst.left, M = W < 700 ? Math.max(8, gut - 10) : Math.max(8, Math.min(26, gut / 2)), railX = Math.round(Math.min(W - 6, lst.right + M)) + 0.5;
+      const xN = Math.round(rows[0].getBoundingClientRect().left + RE0) + 0.5;
+      const ny = rows.map(r => { const a = $('a', r); return Math.round((textEdge(a, true) + textEdge(a, false)) / 2 + sy) + 0.5; });
+      const yA = Math.round(textEdge(tEl, false) + sy + (W < 700 ? 22 : 36) - 0.5) + 0.5;   // a vonal a cím alatt ugyanannyival fordul vissza balra, amennyi a cikkekben a szöveg és a vonal között van
+      paint(pathOf([[sx + RE0, y0], [railX, y0], [railX, yA], [xN, yA], [xN, ny[ny.length - 1] - RE0]]), [[sx, y0, 0]].concat(ny.map(y => [xN, y, 1])));
+      return;
+    }
     $$(SEL, root).forEach(e => {
-      if (e.closest('.stage') || e.parentElement.closest(SEL)) return;
+      if (e.closest('.stage') || e.closest('.case-nav') || e.parentElement.closest(SEL)) return;
       if (e.matches('.timeline')) { [...e.children].forEach(li => add(li, true)); return; }   // az évek külön csoportok, a vonal az elválasztójukon megy át
       add(e, false);
     });
@@ -1417,19 +1464,60 @@ const circuit = (() => {
     for (const X of all) {
       const Y = flow.length ? flow[flow.length - 1] : null;
       if (Y && Math.min(X.b, Y.b) - Math.max(X.t, Y.t) > 0.3 * Math.min(X.b - X.t, Y.b - Y.t)) {
-        if (X.r - X.l > Y.r - Y.l) { side.push(Y); flow[flow.length - 1] = X; } else side.push(X);
+        if (X.par === Y.par) { Y.l = Math.min(Y.l, X.l); Y.r = Math.max(Y.r, X.r); Y.t = Math.min(Y.t, X.t); Y.b = Math.max(Y.b, X.b); Y.rt = Math.min(Y.rt, X.rt); Y.rb = Math.max(Y.rb, X.rb); }   // egy sorban álló testvérek (két kép egymás mellett) egy tömbnek számítanak
+        else if (X.r - X.l > Y.r - Y.l) { side.push(Y); flow[flow.length - 1] = X; } else side.push(X);
       } else flow.push(X);
     }
     // 3) csoportok: a kis résű szomszédok (egy szakasz bekezdései) együtt maradnak
     const groups = [];
     for (const X of flow) {
       const g = groups[groups.length - 1];
-      if (g && !X.sep && X.t - g.b < 26) { g.l = Math.min(g.l, X.l); g.r = Math.max(g.r, X.r); g.b = Math.max(g.b, X.b); }
-      else groups.push({ l: X.l, t: X.t, r: X.r, b: X.b, sep: X.sep });
+      if (g && !X.sep && X.rt - g.rb < 26) { g.l = Math.min(g.l, X.l); g.r = Math.max(g.r, X.r); g.b = Math.max(g.b, X.b); g.rb = Math.max(g.rb, X.rb); }
+      else groups.push({ l: X.l, t: X.t, r: X.r, b: X.b, rt: X.rt, rb: X.rb, sep: X.sep, el: X.el });
+    }
+    // About és Contact: a csoport mellett álló oldalsó oszlop (a „What I work with" lista) is a csoporthoz tartozik, az alja a hosszabbik oszlop alja.
+    if (view !== 'work') for (const g of groups) for (const s of side) if (s.t < g.b && s.b > g.t) { g.b = Math.max(g.b, s.b); g.rb = Math.max(g.rb, s.rb); g.l = Math.min(g.l, s.l); g.r = Math.max(g.r, s.r); }
+    // About és Contact: a lap címe és az alatta álló első szakasz egy csoport, így a vonal a cím mellől jobbra fut, és csak a szöveg alatt fordul vissza.
+    if (view !== 'work' && groups.length > 1 && !groups[1].sep) { const A = groups[0], B = groups[1];
+      groups.splice(0, 2, { l: Math.min(A.l, B.l), t: A.t, r: Math.max(A.r, B.r), b: Math.max(A.b, B.b), rt: A.rt, rb: Math.max(A.rb, B.rb), sep: false, el: A.el }); }
+    // A vonal az első csoport jobb oldalán indul, és az utolsót is jobbról kerüli meg, hogy alatta balra fusson ki: ehhez páratlan számú csoport kell.
+    // Ha páros, a két legközelebbi szomszédot (a címsor csoportját kivéve) egynek vesszük.
+    if (groups.length % 2 === 0) {
+      let bi = groups.length > 2 ? 1 : 0, bg = Infinity;
+      if (groups[groups.length - 1].sep) bi = groups.length - 2;   // az évek listájánál az utolsó két évet vesszük egybe, hogy a lista eleje ne változzon
+      else for (let i = bi; i < groups.length - 1; i++) { const gp = groups[i + 1].t - groups[i].b; if (gp < bg) { bg = gp; bi = i; } }
+      const A = groups[bi], B = groups[bi + 1];
+      groups.splice(bi, 2, { l: Math.min(A.l, B.l), t: A.t, r: Math.max(A.r, B.r), b: Math.max(A.b, B.b), rt: A.rt, rb: Math.max(A.rb, B.rb), sep: A.sep, el: A.el });
+    }
+    // Egyenlő térközök a cikkekben: két csoport látható szélei között mindig ugyanakkora a rés, így a vonal mindenhol ugyanolyan messze fut a szövegtől és a képtől.
+    // A következő csoport első elemének felső margóját igazítjuk; a lap magassága ettől változik, ezért a rajz utána még egyszer elkészül.
+    if (view === 'work') {
+      const GAP = W < 700 ? 44 : 72, nbE = $('.case-nav button', root), id = key.replace(/\|\d+$/, ''); let moved = false;
+      if ((tries[id] || 0) < 8) {
+        const fix = (el, gap) => { const dl = GAP - gap; if (!el || Math.abs(dl) <= 1) return; el.style.marginTop = Math.round((parseFloat(getComputedStyle(el).marginTop) || 0) + dl) + 'px'; moved = true; };
+        for (let k = 1; k < groups.length; k++) if (!groups[k].sep) fix(groups[k].el, groups[k].t - groups[k - 1].b);
+        if (nbE && nbE.getClientRects().length) fix(nbE.closest('.case-nav'), nbE.getBoundingClientRect().top + sy + ink(nbE, true) - groups[groups.length - 1].b);
+        // a nyitókép alja és a cikk első sora között ugyanakkora hely, mint az első sor és az alatta álló leírás között
+        const hd = $('.case.is-active .case-head', root), ld = hd && $('.lead', hd), stg = $('.stage', root);
+        if (hd && ld && stg && stg.getBoundingClientRect().height) { const t1 = textEdge(hd, true), d0 = textEdge(ld, true) - textEdge($('h2', hd) || hd, false);
+          if (t1 !== null && d0 > 4) { const gapTop = t1 - stg.getBoundingClientRect().bottom, dl = d0 - gapTop;
+            if (Math.abs(dl) > 1) { hd.style.marginTop = Math.round((parseFloat(getComputedStyle(hd).marginTop) || 0) + dl) + 'px'; moved = true; } } }
+        if (moved) { tries[id] = (tries[id] || 0) + 1; lastKey = ''; refresh(); }
+      }
+    }
+    // About: a „Selected works" felirat fölött és alatt is ugyanannyi hely van a vonalig (fölötte a szöveg alatti átmenet, alatta az első év elválasztója).
+    if (view === 'about') {
+      const HALF = W < 700 ? 22 : 36, id = key.replace(/\|\d+$/, ''); let moved = false;
+      if ((tries[id] || 0) < 8) {
+        const fix = (el, gap, want) => { const dl = want - gap; if (!el || Math.abs(dl) <= 1) return; el.style.marginTop = Math.round((parseFloat(getComputedStyle(el).marginTop) || 0) + dl) + 'px'; moved = true; };
+        for (let k = 1; k < groups.length; k++) { const A = groups[k - 1], B = groups[k];
+          if (!B.sep) fix(B.el, B.t - A.b, HALF * 2); else if (!A.sep) fix(B.el.parentElement, B.rt - A.b, HALF); }
+        if (moved) { tries[id] = (tries[id] || 0) + 1; lastKey = ''; refresh(); }
+      }
     }
     const st = $('.stage', root), top0 = st && st.getBoundingClientRect().height ? st.getBoundingClientRect().bottom + sy : 78;
     const foot = $('.foot'), bottom0 = foot ? foot.getBoundingClientRect().top + sy : H;
-    const gut = groups[0].l, M = Math.max(8, Math.min(26, gut / 2));   // a vonal távolsága a szövegtől
+    const gut = groups[0].l, M = W < 700 ? Math.max(8, gut - 10) : Math.max(8, Math.min(26, gut / 2));   // a vonal távolsága a szövegtől (telefonon a vonal a lap széléhez húzódik, hogy a szöveg levegőt kapjon)
     const railR = Math.max(...groups.map(g => g.r));   // a jobb oldali szakaszok mind ugyanazon a függőlegesen futnak, a tartalom jobb széle mellett
     // egy oldalsó tömb se kerüljön a függőleges szakasz útjába
     const sideX = (g, right, y0, y1) => {
@@ -1443,37 +1531,41 @@ const circuit = (() => {
     const ys = [Math.round(Math.max(top0 + 14, Math.min(groups[0].t - 14, (top0 + groups[0].t) / 2))) + 0.5];
     for (let k = 0; k < groups.length - 1; k++) { const A = groups[k], B = groups[k + 1]; 
       let lo = A.b; for (const s of side) if (s.b > lo && s.b < B.t - 8 && s.t < B.t && s.b > A.t) lo = s.b;   // az oldalsó oszlop alja alatt megy át
-      ys.push(B.sep ? Math.round(B.t) + 0.5 : Math.round((lo + B.t) / 2) + 0.5); }
-    const last = groups[groups.length - 1]; ys.push(Math.round(Math.min(last.b + 28, Math.max(last.b + 10, (last.b + bottom0) / 2))) + 0.5);
+      ys.push(B.sep ? Math.round(B.rt) + 0.5 : Math.round((lo + B.t) / 2 - 0.5) + 0.5); }
+    const last = groups[groups.length - 1];
+    // a cikkek végén a vonal a Previous / Back to the top / Next sor fölött, a rés felén megy ki
+    const nb = $('.case-nav button', root), navTop = nb && nb.getClientRects().length ? nb.getBoundingClientRect().top + sy + ink(nb, true) : 0;
+    ys.push(Math.round((navTop ? (last.b + navTop) / 2 : Math.min(last.b + 28, Math.max(last.b + 10, (last.b + bottom0) / 2))) - 0.5) + 0.5);
+    // a gombsor alatt ugyanakkora hely legyen a lábléc vonaláig, mint fölötte a kígyózó vonalig
+    if (navTop) { const nav = nb.closest('.case-nav'), want = navTop - ys[ys.length - 1], mb = parseFloat(getComputedStyle(nav).marginBottom) || 0,
+        below = bottom0 - (nb.getBoundingClientRect().bottom + sy - ink(nb, false)), nm = Math.round(mb + want - below);
+      if (Math.abs(nm - mb) > 1) nav.style.marginBottom = nm + 'px'; }
     // 5) a kígyózó út pontjai
-    const pts = [[-2, ys[0]]], pins = [];
+    const RE = W < 700 ? 4 : 6;   // a kezdő- és a végpont körének sugara
+    // A vonal a lap címe mellől indul, az első sor végéről: egy kis körből fut ki jobbra, a jobb oldali sínig.
+    let startC = [0, ys[0]];
+    const tEl = $('.case.is-active .case-head h2', root) || $('.page-head h1', root);
+    if (tEl) { const rg = document.createRange(); rg.selectNodeContents(tEl); const rs = rg.getClientRects(), tr = rs[rs.length - 1];
+      if (tr && tr.width) { ys[0] = Math.round((tr.top + tr.bottom) / 2 + sy) + 0.5; startC = [Math.round(tr.right + 14 + RE) + 0.5, ys[0]]; } }
+    const pts = [[startC[0] + RE, ys[0]]], pins = [];
     for (let k = 0; k < groups.length; k++) {
       const right = k % 2 === 0, x = sideX(groups[k], right, ys[k], ys[k + 1]);
       pts.push([x, ys[k]], [x, ys[k + 1]]);
       const py = Math.round(Math.min(groups[k].t + 16, (groups[k].t + groups[k].b) / 2)) + 0.5, edge = right ? x - M : groups[k].l;
       if (py > ys[k] + 14 && py < ys[k + 1] - 14) pins.push([x, py, Math.abs(x - edge) > 14 ? (right ? edge + 6 : edge - 6) : x]);
     }
-    pts.push([groups.length % 2 === 0 ? W + 2 : -2, ys[ys.length - 1]]);
-    // 6) letört sarkok
-    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
-    for (let i = 1; i < pts.length - 1; i++) {
-      const [x, y] = pts[i], [px, py] = pts[i - 1], [nx, ny] = pts[i + 1];
-      const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y), c = Math.min(W < 700 ? 6 : 12, l1 / 2, l2 / 2);
-      if (c < 1) continue;
-      d += 'L' + (x + (px - x) / l1 * c) + ' ' + (y + (py - y) / l1 * c) + 'L' + (x + (nx - x) / l2 * c) + ' ' + (y + (ny - y) / l2 * c);
-    }
-    d += 'L' + pts[pts.length - 1][0] + ' ' + pts[pts.length - 1][1];
-    // haranggörbe szerinti fényerő a fény közepétől kifelé: közepén 0,62, 60 képpontnál már alig látszik
-    const f = x => 0.62 * Math.exp(-(x / 26) * (x / 26)), glow = [];
-    for (let x = 66, prev = 0; x >= 3; x -= 5.25) { const v = f(x); glow.push([Math.round(x * 2), +(v - prev).toFixed(4)]); prev = v; }
-    svg.style.height = H + 'px';
-    svg.innerHTML = '<path class="tr" d="' + d + '"/>' + glow.map(([len, op]) => '<path class="pulse" style="stroke-opacity:' + op + ';stroke-dasharray:' + len + ' ' + (1522 - len) + ';--o:' + len / 2 + 'px" d="' + d + '"/>').join('') +
-      pins.map(p => (p[2] !== p[0] ? '<path class="tr" d="M' + p[0] + ' ' + p[1] + 'L' + p[2] + ' ' + p[1] + '"/><circle class="pad" cx="' + p[2] + '" cy="' + p[1] + '" r="2"/>' : '') + '<circle class="via" cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>').join('');
-    svg.classList.add('is-on');
+    // Ha a lap alján nagy üres rész marad (Contact), a vonal nem a szélen megy ki: az utolsó vízszintes szakasz a lap közepén lefordul,
+    // és az üres rész közepén egy teljes körben végződik.
+    const yLast = ys[ys.length - 1], drop = !navTop && bottom0 - last.b > 200, endX = 0;   // a vonal mindig a lap bal szélén fut ki
+    let endC;
+    if (drop) { const cx = Math.round(W / 2) + 0.5, cy = Math.round((last.b + bottom0) / 2) + 0.5; pts.push([cx, yLast], [cx, cy - RE]); endC = [cx, cy]; }
+    else { pts.push([endX ? W - RE : RE, yLast]); endC = [endX, yLast]; }
+    paint(pathOf(pts), [[startC[0], startC[1], 0], [endC[0], endC[1], 0]]);
   }
   const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { try { build(); } catch (err) {} }, 180); };
   addEventListener('resize', refresh); addEventListener('load', refresh);
   if (window.ResizeObserver) new ResizeObserver(refresh).observe($('main'));   // lenyitott sor, betöltődő kép: a lap magassága változik
+  window.circuitRefresh = refresh;
   return { refresh };
 })();
 addEventListener('hashchange', route);
