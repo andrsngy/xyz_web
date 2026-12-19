@@ -664,7 +664,7 @@ main{display:flex;flex-direction:column}
 
 <!-- ============ LÁBLÉC ============ -->
 <style>
-.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--gutter) 34px;border-top:1px solid var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;box-sizing:border-box;min-height:72px;padding:0 var(--gutter);border-top:1px solid var(--line)}   /* ugyanolyan magas, mint a fenti menüsáv */
 .foot svg{width:42px;height:28px;fill:#fff;opacity:.85}
 .foot-top{display:block;padding:8px;margin:-8px;line-height:0}.foot-top svg{display:block}   /* nincs hover-animáció: az áttűnés alatt a böngésző pár képponttal elmozdította a logót */
 </style>
@@ -1547,9 +1547,9 @@ const circuit = (() => {
     const tEl = $('.case.is-active .case-head h2', root) || $('.page-head h1', root);
     if (tEl) { const rg = document.createRange(); rg.selectNodeContents(tEl); const rs = rg.getClientRects(), tr = rs[rs.length - 1];
       if (tr && tr.width) { ys[0] = Math.round((tr.top + tr.bottom) / 2 + sy) + 0.5; startC = [Math.round(tr.right + 14 + RE) + 0.5, ys[0]]; } }
-    const pts = [[startC[0] + RE, ys[0]]], pins = [];
+    const pts = [[startC[0] + RE, ys[0]]], pins = []; let leftRail = Infinity;   // a bal oldali függőleges szakaszok közül a legszélső
     for (let k = 0; k < groups.length; k++) {
-      const right = k % 2 === 0, x = sideX(groups[k], right, ys[k], ys[k + 1]);
+      const right = k % 2 === 0, x = sideX(groups[k], right, ys[k], ys[k + 1]); if (!right) leftRail = Math.min(leftRail, x);
       pts.push([x, ys[k]], [x, ys[k + 1]]);
       const py = Math.round(Math.min(groups[k].t + 16, (groups[k].t + groups[k].b) / 2)) + 0.5, edge = right ? x - M : groups[k].l;
       if (py > ys[k] + 14 && py < ys[k + 1] - 14) pins.push([x, py, Math.abs(x - edge) > 14 ? (right ? edge + 6 : edge - 6) : x]);
@@ -1559,7 +1559,10 @@ const circuit = (() => {
     const yLast = ys[ys.length - 1], drop = !navTop && bottom0 - last.b > 200, endX = 0;   // a vonal mindig a lap bal szélén fut ki
     let endC;
     if (drop) { const cx = Math.round(W / 2) + 0.5, cy = Math.round((last.b + bottom0) / 2) + 0.5; pts.push([cx, yLast], [cx, cy - RE]); endC = [cx, cy]; }
-    else { pts.push([endX ? W - RE : RE, yLast]); endC = [endX, yLast]; }
+    else { // a vonal nem megy ki a képernyő széléig: a lap bal margóján belül, egy teljes körben ér véget (a kör bal széle a fejléc bal széléhez igazodik)
+      // a kör bal széle a vonal bal oldali függőleges szakaszaival áll egy vonalban; ha nincs ilyen szakasz, a fejléc bal széléhez igazodik
+      const tp = $('.top'), safe = (tp && parseFloat(getComputedStyle(tp).paddingLeft)) || 24, cxE = (isFinite(leftRail) ? leftRail : Math.round(safe) + 0.5) + RE;
+      pts.push([cxE + RE, yLast]); endC = [cxE, yLast]; }
     paint(pathOf(pts), [[startC[0], startC[1], 0], [endC[0], endC[1], 0]]);
   }
   const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { try { build(); } catch (err) {} }, 180); };
