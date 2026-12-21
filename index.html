@@ -482,6 +482,7 @@ html{scrollbar-gutter:stable}
 .tl-items .more{grid-column:2;display:none;padding:10px 0 14px;max-width:560px}
 .tl-items.nodate .more{grid-column:1}
 .tl-items li.is-open .more{display:block;animation:moreIn .45s ease both}
+.tl-items li.is-open .more.is-waiting{animation:none;opacity:0}   /* nyitáskor a hely azonnal megnyílik (a vonal ugrik), a szöveg csak utána jelenik meg */
 @keyframes moreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .more p{color:var(--soft);font-size:14px;line-height:1.55;margin:0 0 12px}
 .more img,.more video{display:block;width:100%;height:auto;border-radius:4px;margin:0 0 12px}
@@ -528,6 +529,7 @@ html{scrollbar-gutter:stable}
       <ol class="timeline">
         <li><span class="year">2026</span>
           <ul class="tl-items">
+            <li><span class="mono">April</span><p><b>Light Art course</b> · MOME, Budapest<span class="what">Teaching TouchDesigner</span></p></li>
             <li><span class="mono">May</span><p><b>Vasarely exhibition</b> · Hexa immersive space, CODE, Veszprém<span class="what">Animation</span></p></li>
             <li><span class="mono">June</span><p><b>Polarity</b> · Fondation Vasarely, Aix-en-Provence<span class="what">Projection mapping</span></p>
               <div class="more"><div class="embed-box"><iframe title="Polarity film on Vimeo" data-src="https://player.vimeo.com/video/1255990110?autopause=0&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>An audiovisual mapping for the 120th anniversary of Victor Vasarely's birth. Sound by Gábor Halász.</p><a href="#polarity">More about the project</a></div></li>
@@ -546,6 +548,7 @@ html{scrollbar-gutter:stable}
         <li><span class="year">2025</span>
           <ul class="tl-items">
             <li><span class="mono">March</span><p><b>Luminosense</b> · Foton Galéria, Veszprém<span class="what">Installation</span></p></li>
+            <li><span class="mono">April</span><p><b>Light Art course</b> · MOME, Budapest<span class="what">Teaching TouchDesigner</span></p></li>
             <li><span class="mono">November</span><p><b>Astrum</b> with László Zsolt Bordos · Riyadh</p>
               <div class="more"><div class="embed-box"><iframe title="Astrum film on Vimeo" data-src="https://player.vimeo.com/video/1168237607?h=92325fdb80&amp;dnt=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div><p>64 beams on Al Faisaliah Tower track the Moon, the planets and the stars in real time.</p><a href="#astrum">More about the project</a></div></li>
           </ul>
@@ -555,6 +558,7 @@ html{scrollbar-gutter:stable}
             <li><span class="mono">March</span><p><b>Medusozoa Plasticus 2047</b> · Biodome<span class="what">A polarized light sculpture</span></p>
               <div class="more"><p>The Plastic Jellyfish (<i>Medusozoa plasticus</i>) belongs to the class of scyphozoans (Scyphozoa), specifically to the order of flagellate jellyfish (Semaeostomeae), within the Neoplasticidae family. It was first documented by marine biologists in 2047, while studying the effects of microplastics on marine organisms. Its name is derived from PET synthetic polycondensation plastic, which constitutes more than 97% of its body. Its distinctive feature is that under the influence of light, a special optical phenomenon appears on its body.</p><div class="pair"><img src="images/medusozoa-1.jpg" width="1000" height="1000" loading="lazy" alt="Medusozoa Plasticus: a jellyfish made of transparent plastic film hanging in a glass column, glowing in iridescent colours."><img src="images/medusozoa-2.jpg" width="1000" height="1000" loading="lazy" alt="Close-up of the plastic tentacles, coloured blue, violet and orange by polarized light."></div></div></li>
             <li><span class="mono">March</span><p><b>Deep Blue</b> · Biodome<span class="what">An underwater light sculpture</span></p></li>
+            <li><span class="mono">April</span><p><b>Light Art course</b> · MOME, Budapest<span class="what">Teaching TouchDesigner</span></p></li>
             <li><span class="mono">May</span><p><b>Le Grand Plateau</b> by Bon Air · Marseille<span class="what">Generative visual on a panoramic screen</span></p></li>
             <li><span class="mono">July</span><p><b>Foton</b> · Zsolnay Fényfesztivál, Pécs<span class="what">Interactive projection</span></p>
               <div class="more"><p>An interactive projection on an Ottoman mosque in Pécs that is today a Roman Catholic church: one building with two natures. The piece takes its form from the photon, which is particle and wave at once. It carries energy and momentum like a particle, and produces interference and diffraction like a wave. On the façade the light moves as both, as swarms of single points and as currents flowing across the brickwork, and it responds to the visitors in front of it.</p><p>The same duality runs through the meaning of light. It is a physical phenomenon that illuminates darkness, and in the tradition of the building a spiritual one: "I am the light of the world" (John 8:12). Foton lets the two readings share one wall.</p><div class="trio"><img src="images/foton-1.jpg" width="900" height="900" loading="lazy" alt="The domed mosque in Pécs at night with white light running down its brick façade."><img src="images/foton-2.jpg" width="900" height="900" loading="lazy" alt="The façade covered in a swirling orange and white projection, two visitors standing at the railing in front of it."><img src="images/foton-3.jpg" width="900" height="900" loading="lazy" alt="A visitor seen from behind at the railing, facing the wall and its windows flooded with orange particles of light."></div></div></li>
@@ -564,6 +568,9 @@ html{scrollbar-gutter:stable}
         <li><span class="year">2023</span>
           <ul class="tl-items">
             <li><span class="mono">May–Sep</span><p><b>Analog Balaton</b><span class="what">Live visuals</span></p></li>
+            <li><span class="mono">May</span><p><b>Poème symphonique for 100 metronomes</b> by György Ligeti · Magyar Zene Háza<span class="what">Visual realisation</span></p>
+              <div class="more"><p>Ligeti’s <i>Poème symphonique</i> for 100 metronomes is one of his best-known works, and its image stays with anyone who has seen it performed. It was also the piece played at his farewell. Hypnotic and open-ended, it raises questions about time, existence and our relation to the universe, and it was at the same time a critique of the contemporary music scene of its day and of the composers who presented themselves as its radicals.</p>
+                <p>For the 100th anniversary of Ligeti’s birth, the hundred metronomes were set in motion on the screen of the Sound Dome, following the composer’s instructions. From the centre of the space, the audience listened as the clicks fell in and out of step and ran out of time one by one, until silence.</p></div></li>
             <li><span class="mono">October</span><p><b>Luminary Glyphs</b> · Signal Festival, Prague<span class="what">3D projection mapping</span></p>
               <div class="more"><p>A projection mapping on the Municipal Library of Prague that follows the alphabet from ancient hieroglyphs to ASCII characters. The invention of the alphabet made written history possible. The library holds the result, and reading it works much like today's text-to-image AI: words become pictures on an inner screen.</p><p>The animations are built from text and ASCII characters and composed parametrically, from rules for shape, scale, position, rotation and behaviour. The piece reads on two layers: from a distance as one moving image across the façade, and up close as legible text.</p><p>A robotic moving light extends the projection into the square.</p><p>Sound design by Gábor Halász.</p><div class="pair"><img src="images/luminary-1.jpg" width="1125" height="804" loading="lazy" alt="A crowd on the square watching a white network of light projected across the façade of the Municipal Library of Prague."><img src="images/luminary-2.jpg" width="1124" height="803" loading="lazy" alt="The library façade covered in projected rows of letters, numbers and symbols."><img src="images/luminary-3.jpg" width="1125" height="804" loading="lazy" alt="Close view of the entrance columns framed by columns of projected numbers and letters."><img src="images/luminary-4.jpg" width="1125" height="804" loading="lazy" alt="Looking up at a corner of the building with projected lines crossing the stone and the windows."></div><a href="https://signalfestival.com/?p=8594" target="_blank" rel="noopener">Signal Festival</a></div></li>
             <li><span class="mono">November</span><p><b>Percipio</b> by Gáspár Battha · Amsterdam Light Festival<span class="what">Interactive programmer</span></p></li>
@@ -1329,7 +1336,9 @@ $$('.tl-items li').forEach(li => {
   btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Show more about ' + title.textContent);
   const what = $('.what', row); if (what) row.insertBefore(btn, what); else row.appendChild(btn);
   row.addEventListener('click', () => {
+    if (!li.classList.contains('is-open')) { more.classList.add('is-waiting'); setTimeout(() => more.classList.remove('is-waiting'), reduce ? 0 : 280); }
     const open = li.classList.toggle('is-open'); btn.setAttribute('aria-expanded', open);
+    if (window.circuitNow) window.circuitNow();   // a vonal azonnal az új helyére kerül, nem várja meg a késleltetett frissítést
     if (open) $$('iframe[data-src]', more).forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });   // a videó csak nyitáskor töltődik be
     else $$('video', more).forEach(v => v.pause());
   });
@@ -1569,6 +1578,7 @@ const circuit = (() => {
   addEventListener('resize', refresh); addEventListener('load', refresh);
   if (window.ResizeObserver) new ResizeObserver(refresh).observe($('main'));   // lenyitott sor, betöltődő kép: a lap magassága változik
   window.circuitRefresh = refresh;
+  window.circuitNow = () => { clearTimeout(timer); try { build(); } catch (err) {} };
   return { refresh };
 })();
 addEventListener('hashchange', route);
